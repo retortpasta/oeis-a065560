@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=22pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,unicode-math,booktabs,longtable,array,calc}
+\usepackage{fancyhdr,xcolor,parskip,etoolbox,enumitem,titlesec,fancyvrb}
+\usepackage{hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.88]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{163952}
+\definecolor{accent}{HTML}{026D71}
+\definecolor{ink}{HTML}{172A3A}
+\definecolor{faint}{HTML}{607888}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Yusuke Saito},pdftitle={A065560 / A missing logarithmic term in a first-hit conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentid}{OEIS A065560}
+\fancyhead[L]{\sffamily\footnotesize\color{faint} INTEGER SEQUENCES \enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\currentid}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint} YUSUKE SAITO \enspace / \enspace 10 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\setcounter{secnumdepth}{-1}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\AtBeginEnvironment{longtable}{\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\begin{document}\color{ink}
+\small
+\phantomsection\pdfbookmark[0]{A065560 / A missing logarithmic term in a first-hit conjecture}{paper}
+\begin{center}
+{\small\sffamily\color{accent} \href{https://oeis.org/A065560}{OEIS A065560} \quad / \quad \href{https://github.com/retortpasta/oeis-a065560/blob/main/verify.py}{Verification program} \quad / \quad \href{https://github.com/retortpasta/integer-sequence-proofs}{Collection}}\par
+{\Large\bfseries\color{navy} A missing logarithmic term in a first-hit conjecture}\par
+{\normalsize Yusuke Saito \quad {\small\sffamily\color{faint} AI-assisted with OpenAI Codex \enspace / \enspace Unrefereed}}\par
+\end{center}
+\subsection{Question and answer}
+
+For an integer \(n\ge 2\), set \(q=1+1/n\). Let \(a(n)\) be the least integer \(k\) for which
+
+\[
+\frac{\lfloor q^{k+1}\rfloor}{\lfloor q^k\rfloor}=q,
+\]
+
+and use \(+\infty\) if the set is empty. The \textbf{formula} field of \href{https://oeis.org/A065560}{OEIS A065560} conjectures \(a(n)=n\log n+o(\log n)\). Throughout, logarithms are natural.
+
+\textbf{Theorem.} This conjecture is false. In fact, with \(F(x)=\log x/\log(1+1/x)\),
+
+\[
+a(n)\ge \lceil F(n)\rceil,\qquad
+F(n)=n\log n+\tfrac12\log n+O((\log n)/n).
+\]
+
+Equality in the first bound holds for all but \(O(X^{2/3})\) integers \(2\le n\le X\). Consequently the limit inferior of \((a(n)-n\log n)/\log n\) is \textbf{exactly \(1/2\)}. The exceptional set estimate includes any hypothetical indices with no finite hit.
+
+\subsection{1. A lower bound that disproves the conjecture}
+
+At a hit, \(n\lfloor q^{k+1}\rfloor=(n+1)\lfloor q^k\rfloor\). Coprimality forces \(n\) to divide the positive denominator \(\lfloor q^k\rfloor\). Thus \(q^k\ge n\) and \(k\ge F(n)\). The Taylor expansion
+
+\[
+\frac{1}{\log(1+u)}=u^{-1}+\tfrac12-\tfrac1{12}u+O(u^2)
+\]
+
+gives the displayed expansion. The normalized discrepancy is therefore bounded below by \(1/2-O(1/n)\), already ruling out convergence to zero.
+
+\subsection{2. The first crossing and its possible failure}
+
+\(F(n)\) cannot be integral, since \((n+1)^k=n^{k+1}\) is impossible for positive \(k\). Write \(K=\lceil F(n)\rceil\) and \(\theta=F(n)-\lfloor F(n)\rfloor\). Then \(q^K=(n+1)q^{-\theta}=n+e\) with \(0<e<1\). Since \(q^{K+1}=n+1+qe\), the crossing is a hit exactly when \(e<1/q\). In case of failure,
+
+\[
+1-\frac1{(n+1)^2}\le q^{-\theta}
+\le (1-\theta)+\theta/q=1-\frac{\theta}{n+1}.
+\]
+
+The upper bound is the chord bound for a convex exponential. Hence every failure has \(0<\theta\le 1/(n+1)\). If the crossing fails, all later powers exceed \(n+1\), so a later hit requires a denominator at least \(2n\). This explains why the exceptions can be large.
+
+\subsection{3. Counting failures by integer determinants}
+
+On \([N,2N]\) for all sufficiently large \(N\) we have
+
+\[
+\frac1{3N}\le F''(x)\le \frac2N.
+\]
+
+Indeed \(1/\log(1+u)-1/u\) is analytic near zero with value \(1/2\) there. Differentiating the resulting convergent expansion gives \(F''(x)=1/x+O(1/x^2)\).
+
+Partition the interval into intervals of length at most \(H=N^{1/3}/2\). At every failure \(s\) mark the integer point \((s,b_s)\) with \(b_s=\lfloor F(s)\rfloor\), so \(0<F(s)-b_s\le 1/N\). Take three marked abscissae \(x<y<z\) in one interval. If \(L\) interpolates \(F\) linearly at \(x,z\), the second derivative bounds give
+
+\[
+\frac{(y-x)(z-y)}{6N}\le L(y)-F(y)\le\frac{(y-x)(z-y)}N.
+\]
+
+This follows by comparison with quadratics having those constant second derivatives. Replacing \(F\) by \(b\) at the three arguments changes the interpolation gap by at most \(1/N\), as all rounding errors have the same sign. Thus the integer
+
+\[
+D=(z-y)b_x+(y-x)b_z-(z-x)b_y
+\]
+
+has \(|D|\le H(H^2+1)/N<1\) and must vanish. The lower bound on the gap then yields \((y-x)(z-y)\le 6\). Seven marked abscissae are impossible, as the first, fourth and seventh would give a product at least nine. This leaves at most six per interval, or \(O(N^{2/3})\) on the dyadic block. Summing over dyadic blocks proves the estimate. Outside these exceptions \(a(n)=K=F(n)+O(1)\), proving the limit inferior.
+
+\subsection{Scope and checks}
+
+\begin{itemize}
+\tightlist
+\item
+  The target is the little-\(o\) formula in \href{https://oeis.org/A065560/internal}{A065560, internal record}, an entry by Benoit Cloitre dated 29 November 2001. A different inequality involving the \(n\)-th prime was refuted by Paolo Xausa in 2025. That inequality plays no role here.
+\item
+  \href{https://oeis.org/A031435}{A031435} records a related approximation that already suggests the \(1/2\) correction. The argument presented here concerns the first \textbf{ratio hit} and the size of the exceptional set. A search on 10 December 2026 for the sequence identifier, its asymptotic formula and related proofs found no matching treatment of the latter estimate. No claim of priority is made.
+\item
+  Finiteness at every index and infinitude of the exceptional set remain outside this argument.
+\item
+  Run \texttt{python3\ verify.py} with standard Python 3. An exact scan of the defining ratio and an independent integer binary search check every \(n=2,\ldots,300\). The triples \((n,K,a(n))\) at failures are \((12,32,40)\), \((108,509,975)\) and \((266,1489,1673)\). The proof above does not depend on the scan.
+\end{itemize}
+\end{document}
